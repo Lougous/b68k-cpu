@@ -812,10 +812,9 @@ void main(void)
 
 	  ACK_PULSE_WRITE;
 
-	  irq_sts &= ~sts;
+	  // don't clear UART interrupt here, it will be when receive buffer will be empty
+	  irq_sts &= IRQ_UART_MASK | ~sts;
                         
-	  //printf("[MFP] sts=%Xh\n", irq_sts);
-
 	  if (irq_sts == 0) {
 	    // no more pending interrupts
 	    DEASSERT_IRQn;
